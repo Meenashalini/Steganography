@@ -1,0 +1,7 @@
+{
+  "num_samples": 400,
+  "num_clean": 200,
+  "num_stego": 200,
+  "feature_dim": 232,
+  "dataset_type": "balanced_realistic"
+}
