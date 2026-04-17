@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StegoScan — Embed Secret Message</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SCAN LINE OVERLAY -->
+<div class="scanline"></div>
+<div class="grid-bg"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="nav-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">STEGO<span class="accent">SCAN</span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/" class="nav-link">HOME</a></li>
+        <li><a href="/#detect" class="nav-link">DETECT</a></li>
+        <li><a href="/embed" class="nav-link active">EMBED</a></li>
+        <li><a href="/#about" class="nav-link">ABOUT</a></li>
+        <li><a href="/#how-it-works" class="nav-link">HOW IT WORKS</a></li>
+        <li><a href="/#stats" class="nav-link">STATS</a></li>
+    </ul>
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        <span class="status-text">SYSTEM ONLINE</span>
+    </div>
+    <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- ===== EMBED HERO ===== -->
+<section class="hero-section" style="min-height: 80vh; padding-top: 120px;">
+    <div class="hero-content" style="max-width: 1100px; margin: 0 auto; padding: 0 40px;">
+        <div class="hero-badge">LSB STEGANOGRAPHY TOOL</div>
+        <h1 class="hero-title" style="font-size: 3.8rem;">
+            HIDE YOUR<br><span class="glitch" data-text="SECRET MESSAGE">SECRET MESSAGE</span>
+        </h1>
+        <p class="hero-subtitle">
+            Embed any text inside an image using LSB technique.<br>
+            Invisible to the human eye. Fully compatible with StegoScan Detector.
+        </p>
+
+        <form method="POST" action="/embed" enctype="multipart/form-data" id="embedForm">
+            <!-- Cover Image Upload -->
+            <div class="upload-panel" style="margin-top: 40px;">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-icon">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="8" y="8" width="48" height="48" rx="4"/>
+                            <path d="M8 40l14-14 10 10 10-14 14 18"/>
+                            <circle cx="22" cy="24" r="4"/>
+                        </svg>
+                    </div>
+                    <p class="drop-title">DROP COVER IMAGE HERE</p>
+                    <p class="drop-sub">or click to browse (PNG, JPG, BMP)</p>
+                    <p class="drop-formats">Supports: PNG · JPG · BMP</p>
+                </div>
+
+                <input type="file" name="cover_image" id="fileInput" accept="image/*" required style="display:none;">
+
+                <!-- Preview -->
+                <div class="file-preview" id="filePreview" style="display:none; margin-top:20px;">
+                    <img id="previewImg" src="" alt="Preview" style="max-height:220px; border:1px solid var(--accent);">
+                    <p id="previewName" style="margin-top:10px; font-family:var(--font-mono); color:var(--accent);"></p>
+                </div>
+
+                <!-- Secret Message -->
+                <textarea name="secret_message" id="secretMsg" rows="4" placeholder="Enter your secret message here..." 
+                          style="width:100%; margin-top:30px; background:#0a1020; border:1px solid rgba(0,255,170,0.3); color:#e8f0ff; padding:15px; font-family:var(--font-mono); resize:vertical;"
+                          required></textarea>
+
+                <button type="submit" class="btn-scan" id="embedBtn" style="margin-top:20px;">
+                    <span class="scan-btn-icon">⬡</span>
+                    <span class="scan-btn-text">EMBED MESSAGE</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- SUCCESS RESULT -->
+        {% if message_hidden %}
+        <div class="result-card result-positive" style="margin-top:40px;">
+            <h3 style="color:var(--accent); margin-bottom:20px;">✅ MESSAGE SUCCESSFULLY HIDDEN!</h3>
+            <p style="margin-bottom:20px;">Your secret message has been embedded using LSB steganography.</p>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:30px;">
+                <div>
+                    <p style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim);">ORIGINAL IMAGE</p>
+                    <img src="{{ url_for('static', filename='../uploads/' + original_filename) }}" style="width:100%; border:1px solid var(--border);">
+                </div>
+                <div>
+                    <p style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">STEGO IMAGE (Hidden)</p>
+                    <img src="{{ url_for('static', filename='../uploads/' + stego_filename) }}" style="width:100%; border:2px solid var(--accent); box-shadow:0 0 30px rgba(0,255,170,0.4);">
+                </div>
+            </div>
+
+            <a href="{{ url_for('download_file', filename=stego_filename) }}" class="btn-primary" style="display:inline-flex; margin-right:15px;">
+                DOWNLOAD STEGO IMAGE
+            </a>
+            <a href="/#detect" class="btn-secondary">TEST THIS IMAGE IN DETECT →</a>
+
+            <p style="margin-top:30px; font-size:0.85rem; color:var(--text-secondary);">
+                Tip: You can now upload this downloaded image in the <strong>DETECT</strong> section to extract your hidden message.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- FOOTER (same as index) -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <span class="brand-icon">⬡</span>
+            <span class="brand-name">STEGO<span class="accent">SCAN</span></span>
+            <p>ML-powered steganography detection & embedding for cybersecurity investigations.</p>
+        </div>
+        <div class="footer-links">
+            <span class="footer-col-title">NAVIGATION</span>
+            <a href="/">Home</a>
+            <a href="/#detect">Detect</a>
+            <a href="/embed">Embed</a>
+            <a href="/#about">About</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2025 StegoScan — Steganography Detection & Embedding</span>
+        <span>Built with ML & Flask</span>
+    </div>
+</footer>
+
+<script>
+// Simple file preview for embed page
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const filePreview = document.getElementById('filePreview');
+const previewImg = document.getElementById('previewImg');
+const previewName = document.getElementById('previewName');
+
+dropZone.addEventListener('click', () => fileInput.click());
+
+fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+        reader.onload = e => previewImg.src = e.target.result;
+        reader.readAsDataURL(file);
+        previewName.textContent = file.name;
+        dropZone.style.display = 'none';
+        filePreview.style.display = 'block';
+    }
+});
+
+// Hamburger (same as index)
+document.getElementById('hamburger').addEventListener('click', () => {
+    document.querySelector('.nav-links').classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('active');
+});
+</script>
+
+</body>
+</html>

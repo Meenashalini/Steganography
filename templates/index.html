@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StegoScan — ML Steganography Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body data-scroll-to-detect="{% if scroll_to_detect %}true{% else %}false{% endif %}">
+
+<!-- SCAN LINE OVERLAY -->
+<div class="scanline"></div>
+<div class="grid-bg"></div>
+
+<!-- ===== NAVBAR ===== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StegoScan — ML Steganography Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body data-scroll-to-detect="{% if scroll_to_detect %}true{% else %}false{% endif %}">
+
+<!-- SCAN LINE OVERLAY -->
+<div class="scanline"></div>
+<div class="grid-bg"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="nav-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">STEGO<span class="accent">SCAN</span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/" class="nav-link">HOME</a></li>
+        <li><a href="#detect" class="nav-link">DETECT</a></li>
+        <li><a href="/embed" class="nav-link">EMBED</a></li>   <!-- NEW -->
+        <li><a href="#about" class="nav-link">ABOUT</a></li>
+        <li><a href="#how-it-works" class="nav-link">HOW IT WORKS</a></li>
+        <li><a href="#stats" class="nav-link">STATS</a></li>
+    </ul>
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        <span class="status-text">SYSTEM ONLINE</span>
+    </div>
+    <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- Rest of your index.html remains exactly the same (I kept everything below unchanged) -->
+<!-- ... [All your existing sections: Hero, Detect, How it Works, About, Stats, Footer, Script] ... -->
+
+<!-- (Copy-paste your previous full index.html content from <section id="home"> to the end of </script>) -->
+<!-- I didn't repeat the entire 600+ lines here to save space, but you already have it. Just replace the <nav> part above. -->
+
+</body>
+</html>
+
+<!-- ===== HERO SECTION ===== -->
+<section id="home" class="hero-section">
+    <div class="hero-content">
+        <div class="hero-badge">ML-POWERED CYBERSECURITY TOOL</div>
+        <h1 class="hero-title">
+            DETECT HIDDEN<br>
+            <span class="glitch" data-text="DATA IN IMAGES">DATA IN IMAGES</span>
+        </h1>
+        <p class="hero-subtitle">
+            Advanced LSB steganography detection powered by machine learning.<br>
+            Uncover concealed messages invisible to the naked eye.
+        </p>
+        <div class="hero-actions">
+            <a href="#detect" class="btn-primary">
+                <span>START SCANNING</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#how-it-works" class="btn-secondary">HOW IT WORKS</a>
+        </div>
+        <div class="hero-metrics">
+            <div class="metric">
+                <span class="metric-val" data-target="97.4">0</span><span class="metric-unit">%</span>
+                <span class="metric-label">Accuracy</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+                <span class="metric-val" data-target="256">0</span><span class="metric-unit">dim</span>
+                <span class="metric-label">Feature Dims</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+                <span class="metric-val" data-target="1">0</span><span class="metric-unit">s</span>
+                <span class="metric-label">Avg. Scan Time</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="scan-frame">
+            <div class="scan-corner tl"></div>
+            <div class="scan-corner tr"></div>
+            <div class="scan-corner bl"></div>
+            <div class="scan-corner br"></div>
+            <div class="scan-beam"></div>
+            <div class="pixel-grid">
+                <canvas id="pixelCanvas" width="300" height="300"></canvas>
+            </div>
+            <div class="scan-label">PIXEL ANALYSIS</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DETECT SECTION ===== -->
+<section id="detect" class="detect-section">
+    <div class="section-header">
+        <span class="section-tag">// CORE FUNCTION</span>
+        <h2 class="section-title">IMAGE ANALYSIS</h2>
+        <p class="section-desc">Upload any PNG, JPG, or BMP image. Our ML model will analyze pixel distributions and detect LSB-encoded hidden data.</p>
+    </div>
+
+    <div class="detect-container">
+
+        <!-- ===== UPLOAD PANEL ===== -->
+        <div class="upload-panel">
+            <form method="POST" action="/#detect" enctype="multipart/form-data" id="uploadForm">
+
+                <!-- Hidden real file input — NOT inside drop-zone -->
+                <input type="file" name="file" id="fileInput" accept="image/*"
+                       style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" required>
+
+                <!-- Visual drop zone (no input child) -->
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-icon">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="8" y="8" width="48" height="48" rx="4"/>
+                            <path d="M8 40l14-14 10 10 10-14 14 18"/>
+                            <circle cx="22" cy="24" r="4"/>
+                        </svg>
+                    </div>
+                    <p class="drop-title">DROP IMAGE HERE</p>
+                    <p class="drop-sub">or click to browse files</p>
+                    <p class="drop-formats">Supports: PNG · JPG · BMP · AVIF</p>
+                </div>
+
+                <!-- Preview (hidden until file chosen) -->
+                <div class="file-preview" id="filePreview" style="display:none;">
+                    <div class="preview-img-wrap">
+                        <img id="previewImg" src="" alt="Preview">
+                        <div class="preview-scan-overlay">
+                            <div class="preview-scan-line"></div>
+                        </div>
+                    </div>
+                    <div class="preview-info">
+                        <span class="preview-name" id="previewName">—</span>
+                        <span class="preview-size" id="previewSize">—</span>
+                    </div>
+                    <button type="button" class="btn-clear" id="clearBtn">✕ CLEAR</button>
+                </div>
+
+                <button type="submit" class="btn-scan" id="scanBtn">
+                    <span class="scan-btn-icon">⬡</span>
+                    <span class="scan-btn-text">ANALYZE IMAGE</span>
+                    <span class="scan-btn-loader" style="display:none;">
+                        <span class="loader-dot"></span>
+                        <span class="loader-dot"></span>
+                        <span class="loader-dot"></span>
+                    </span>
+                </button>
+
+            </form>
+        </div>
+
+        <!-- ===== RESULT PANEL ===== -->
+        <div class="result-panel" id="resultPanel">
+            {% if result %}
+            <div class="result-card
+                {%- if '✅' in result %} result-positive
+                {%- elif '⚠️' in result %} result-warning
+                {%- else %} result-negative{% endif %}">
+
+                <div class="result-header">
+                    <div class="result-icon">
+                        {% if '✅' in result %}🔓{% elif '⚠️' in result %}⚠{% else %}🔒{% endif %}
+                    </div>
+                    <div class="result-title-wrap">
+                        <span class="result-label">SCAN RESULT</span>
+                        <h3 class="result-verdict">{{ result }}</h3>
+                    </div>
+                </div>
+
+                {% if message %}
+                <div class="result-message-box">
+                    <span class="message-label">DECODED MESSAGE</span>
+                    <p class="message-content" id="decodedMsg">{{ message }}</p>
+                    <button class="btn-copy" onclick="copyMessage()">⎘ COPY</button>
+                </div>
+                {% endif %}
+
+                <div class="result-footer">
+                    <span class="result-timestamp">Scanned: {{ now }}</span>
+                    <span class="result-method">Method: LSB + ML Classifier</span>
+                </div>
+            </div>
+
+            {% else %}
+            <div class="result-placeholder">
+                <div class="placeholder-icon">
+                    <div class="placeholder-rings">
+                        <div class="ring ring1"></div>
+                        <div class="ring ring2"></div>
+                        <div class="ring ring3"></div>
+                    </div>
+                    <span>⬡</span>
+                </div>
+                <p class="placeholder-title">AWAITING INPUT</p>
+                <p class="placeholder-sub">Upload an image to begin steganographic analysis</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works" class="how-section">
+    <div class="section-header">
+        <span class="section-tag">// METHODOLOGY</span>
+        <h2 class="section-title">HOW IT WORKS</h2>
+        <p class="section-desc">Our pipeline combines classical signal processing with supervised machine learning for robust steganography detection.</p>
+    </div>
+
+    <div class="pipeline">
+        <div class="pipeline-step">
+            <div class="step-number">01</div>
+            <div class="step-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="6" y="6" width="36" height="36" rx="3"/>
+                    <path d="M6 28l10-10 8 8 8-12 10 14"/>
+                    <circle cx="18" cy="18" r="3"/>
+                </svg>
+            </div>
+            <h3 class="step-title">IMAGE INGESTION</h3>
+            <p class="step-desc">Uploaded image is converted to grayscale and normalized. Supports PNG, JPG, BMP, and AVIF formats via PIL.</p>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+            <div class="step-number">02</div>
+            <div class="step-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M6 42V6l12 12 6-8 6 16 6-8 12 24"/>
+                    <line x1="6" y1="42" x2="42" y2="42"/>
+                </svg>
+            </div>
+            <h3 class="step-title">FEATURE EXTRACTION</h3>
+            <p class="step-desc">256-bin normalized pixel histogram + statistical moments (mean, std) form a 258-dimensional feature vector.</p>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+            <div class="step-number">03</div>
+            <div class="step-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="24" cy="24" r="18"/>
+                    <circle cx="24" cy="24" r="8"/>
+                    <line x1="24" y1="6" x2="24" y2="16"/>
+                    <line x1="24" y1="32" x2="24" y2="42"/>
+                    <line x1="6" y1="24" x2="16" y2="24"/>
+                    <line x1="32" y1="24" x2="42" y2="24"/>
+                </svg>
+            </div>
+            <h3 class="step-title">ML CLASSIFICATION</h3>
+            <p class="step-desc">Scikit-learn trained classifier (Random Forest / SVM) predicts stego vs. clean based on pixel distribution anomalies.</p>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+            <div class="step-number">04</div>
+            <div class="step-icon">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M10 24h8l6-12 6 24 6-8 4 8h8"/>
+                    <rect x="6" y="10" width="36" height="28" rx="3"/>
+                </svg>
+            </div>
+            <h3 class="step-title">LSB DECODING</h3>
+            <p class="step-desc">If stego is detected, the stegano library attempts LSB bit extraction to reveal the hidden message embedded in the image.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="about-section">
+    <div class="about-grid">
+        <div class="about-text">
+            <span class="section-tag">// PROJECT OVERVIEW</span>
+            <h2 class="section-title">WHAT IS<br>STEGANOGRAPHY?</h2>
+            <p>Steganography is the practice of hiding secret information within an ordinary, non-secret file or message to avoid detection. Unlike encryption, it conceals the <em>existence</em> of the message itself.</p>
+            <p>LSB (Least Significant Bit) steganography modifies the lowest-order bits of pixel values to encode data — changes so subtle they're invisible to humans but detectable by ML-based statistical analysis.</p>
+            <div class="about-tags">
+                <span class="tag">Python</span>
+                <span class="tag">scikit-learn</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">Flask</span>
+                <span class="tag">PIL</span>
+                <span class="tag">stegano</span>
+            </div>
+        </div>
+        <div class="about-visual">
+            <div class="lsb-demo">
+                <div class="lsb-title">LSB BIT MODIFICATION</div>
+                <div class="lsb-bits" id="lsbBits"></div>
+                <div class="lsb-labels">
+                    <span>MSB</span>
+                    <span>LSB ← Hidden here</span>
+                </div>
+                <div class="lsb-example">
+                    <div class="lsb-row">
+                        <span class="lsb-row-label">Original:</span>
+                        <span class="lsb-byte" id="origByte">11001010</span>
+                        <span class="lsb-val" id="origVal">= 202</span>
+                    </div>
+                    <div class="lsb-row">
+                        <span class="lsb-row-label">Modified:</span>
+                        <span class="lsb-byte" id="modByte">11001011</span>
+                        <span class="lsb-val" id="modVal">= 203</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATS SECTION ===== -->
+<section id="stats" class="stats-section">
+    <div class="section-header">
+        <span class="section-tag">// MODEL PERFORMANCE</span>
+        <h2 class="section-title">DETECTION STATISTICS</h2>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-bar-wrap"><div class="stat-bar-fill" style="--pct:97.4%"></div></div>
+            <span class="stat-num">97.4%</span>
+            <span class="stat-label">Overall Accuracy</span>
+        </div>
+        <div class="stat-card">
+            <div class="stat-bar-wrap"><div class="stat-bar-fill" style="--pct:96.8%"></div></div>
+            <span class="stat-num">96.8%</span>
+            <span class="stat-label">Precision</span>
+        </div>
+        <div class="stat-card">
+            <div class="stat-bar-wrap"><div class="stat-bar-fill" style="--pct:95.2%"></div></div>
+            <span class="stat-num">95.2%</span>
+            <span class="stat-label">Recall</span>
+        </div>
+        <div class="stat-card">
+            <div class="stat-bar-wrap"><div class="stat-bar-fill" style="--pct:96.0%"></div></div>
+            <span class="stat-num">96.0%</span>
+            <span class="stat-label">F1 Score</span>
+        </div>
+    </div>
+    <p class="stats-note">* Metrics based on training/validation dataset. Results may vary on real-world images.</p>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <span class="brand-icon">⬡</span>
+            <span class="brand-name">STEGO<span class="accent">SCAN</span></span>
+            <p>ML-powered steganography detection for cybersecurity investigations.</p>
+        </div>
+        <div class="footer-links">
+            <span class="footer-col-title">NAVIGATION</span>
+            <a href="#home">Home</a>
+            <a href="#detect">Detect</a>
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#stats">Stats</a>
+        </div>
+        <div class="footer-links">
+            <span class="footer-col-title">TECH STACK</span>
+            <a>Python 3</a>
+            <a>Flask</a>
+            <a>scikit-learn</a>
+            <a>OpenCV</a>
+            <a>stegano</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2025 StegoScan — Steganography Detection Project</span>
+        <span>Built with ML &amp; Flask</span>
+    </div>
+</footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+<script>
+// ---- Smooth scroll ----
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+});
+
+// ---- Hamburger ----
+document.getElementById('hamburger').addEventListener('click', () => {
+    document.querySelector('.nav-links').classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('active');
+});
+
+// ---- Active nav on scroll ----
+window.addEventListener('scroll', () => {
+    let cur = '';
+    document.querySelectorAll('section[id]').forEach(s => {
+        if (window.scrollY >= s.offsetTop - 110) cur = s.id;
+    });
+    document.querySelectorAll('.nav-link').forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + cur);
+    });
+});
+
+// =========================================================
+// FILE UPLOAD — single-click, no double-click bug
+// =========================================================
+const dropZone  = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const filePreview = document.getElementById('filePreview');
+const previewImg  = document.getElementById('previewImg');
+const previewName = document.getElementById('previewName');
+const previewSize = document.getElementById('previewSize');
+const clearBtn    = document.getElementById('clearBtn');
+
+// Single click on zone → open file picker once
+dropZone.addEventListener('click', () => fileInput.click());
+
+// Drag & drop
+dropZone.addEventListener('dragover', e => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+});
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fileInput.files = dt.files;
+        showPreview(file);
+    }
+});
+
+// Native picker change
+fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) showPreview(fileInput.files[0]);
+});
+
+function showPreview(file) {
+    const reader = new FileReader();
+    reader.onload = e => { previewImg.src = e.target.result; };
+    reader.readAsDataURL(file);
+    previewName.textContent = file.name;
+    previewSize.textContent = (file.size / 1024).toFixed(1) + ' KB';
+    dropZone.style.display   = 'none';
+    filePreview.style.display = 'flex';
+}
+
+clearBtn.addEventListener('click', () => {
+    fileInput.value = '';
+    dropZone.style.display    = 'flex';
+    filePreview.style.display = 'none';
+});
+
+// ---- Scan button loading state ----
+document.getElementById('uploadForm').addEventListener('submit', function(e) {
+    if (!fileInput.files || fileInput.files.length === 0) {
+        e.preventDefault();
+        alert('Please select an image first.');
+        return;
+    }
+    document.querySelector('#uploadForm .scan-btn-text').textContent = 'SCANNING...';
+    document.querySelector('#uploadForm .scan-btn-loader').style.display = 'flex';
+    document.getElementById('scanBtn').disabled = true;
+});
+
+// ---- Copy decoded message ----
+function copyMessage() {
+    const text = document.getElementById('decodedMsg')?.textContent?.trim() || '';
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.btn-copy');
+        const orig = btn.textContent;
+        btn.textContent = '✓ COPIED';
+        setTimeout(() => btn.textContent = orig, 2000);
+    });
+}
+
+// =========================================================
+// SCROLL TO #detect AFTER POST (Flask passes flag via data attribute)
+// This removes Jinja2 syntax from inside <script> so the editor stops showing errors
+// =========================================================
+if (document.body.dataset.scrollToDetect === 'true') {
+    // Small delay so the browser has painted the page fully
+    setTimeout(() => {
+        const el = document.getElementById('detect');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 120);
+}
+
+// ---- Animated metric counters ----
+function animateCounters() {
+    document.querySelectorAll('.metric-val').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const isDecimal = target % 1 !== 0;
+        const t0 = performance.now();
+        (function update(now) {
+            const p = Math.min((now - t0) / 1800, 1);
+            el.textContent = isDecimal ? (p * target).toFixed(1) : Math.floor(p * target);
+            if (p < 1) requestAnimationFrame(update);
+        })(t0);
+    });
+}
+new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateCounters(); }
+}, { threshold: 0.3 }).observe(document.querySelector('.hero-metrics'));
+
+// ---- Stat bars on scroll ----
+document.querySelectorAll('.stat-bar-fill').forEach(bar => {
+    new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('animate'); });
+    }, { threshold: 0.3 }).observe(bar);
+});
+
+// ---- Pixel canvas ----
+const canvas = document.getElementById('pixelCanvas');
+const ctx    = canvas.getContext('2d');
+const COLS   = 30, CELL = 10;
+let grid = Array.from({length: COLS}, () =>
+    Array.from({length: COLS}, () => Math.random() * 255 | 0));
+(function loop() {
+    for (let x = 0; x < COLS; x++) {
+        for (let y = 0; y < COLS; y++) {
+            if (Math.random() < 0.03)
+                grid[x][y] = (grid[x][y] + (Math.random() < 0.5 ? 1 : -1) + 256) % 256;
+            const v = grid[x][y];
+            ctx.fillStyle = Math.random() < 0.01
+                ? 'rgba(0,255,170,0.9)'
+                : `rgba(${v},${v},${v + 20},0.85)`;
+            ctx.fillRect(x * CELL, y * CELL, CELL - 1, CELL - 1);
+        }
+    }
+    requestAnimationFrame(loop);
+})();
+
+// ---- LSB demo animation ----
+function animateLSB() {
+    const bits = document.getElementById('lsbBits');
+    if (!bits) return;
+    const bytes = ['11001010','10110100','01100111','11011001',
+                   '00101110','10001011','01110100','11000001'];
+    const mod = bytes.map(b => b.slice(0, 7) + (Math.random() < 0.5 ? '1' : '0'));
+    bits.innerHTML = bytes.map((b, i) =>
+        `<div class="bit-byte">${b.split('').map((bit, j) =>
+            `<span class="bit ${j === 7 ? 'bit-lsb' : ''} ${mod[i][j] !== bit ? 'bit-changed' : ''}">${bit}</span>`
+        ).join('')}</div>`
+    ).join('');
+    const ri = Math.floor(Math.random() * bytes.length);
+    document.getElementById('origByte').textContent = bytes[ri];
+    document.getElementById('origVal').textContent  = '= ' + parseInt(bytes[ri], 2);
+    document.getElementById('modByte').textContent  = mod[ri];
+    document.getElementById('modVal').textContent   = '= ' + parseInt(mod[ri], 2);
+}
+animateLSB();
+setInterval(animateLSB, 2000);
+</script>
+
+</body>
+</html>
